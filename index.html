@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سابقة الأعمال | مطور أنظمة احترافية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #0F2040;
+    --navy-light: #162B52;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #FFFFFF;
+    --off-white: #F0EDE8;
+    --text-dim: #8FA3C4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .logo {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .logo span { color: var(--white); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+
+  nav ul a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  nav ul a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  nav ul a:hover { color: var(--gold); }
+  nav ul a:hover::after { width: 100%; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(22,43,82,0.9) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 28px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 540px;
+    margin-bottom: 44px;
+    font-weight: 400;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 15px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 36px rgba(201,168,76,0.5);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 15px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+  }
+
+  /* ===== STATS ===== */
+  .stats-bar {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 40px;
+    text-align: center;
+  }
+
+  .stat-item .num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2.4rem;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-item .label {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 100px 5%; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .section-header p {
+    font-size: 1rem;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* ===== PROJECTS GRID ===== */
+  #projects { background: var(--navy-mid); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .project-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 16px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s, border-color 0.35s;
+    cursor: default;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px) perspective(600px) rotateX(2deg);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.25);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .project-card:hover::before { transform: scaleX(1); transform-origin: left; }
+
+  .project-icon {
+    width: 58px; height: 58px;
+    border-radius: 14px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+  }
+
+  .project-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .project-card p {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold);
+  }
+
+  /* ===== FEATURES ===== */
+  #features {
+    background: var(--navy);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .feature-card {
+    padding: 32px 24px;
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .feature-card:hover {
+    background: var(--gold-dim);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .feature-card .icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-card h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .feature-card p {
+    font-size: 0.86rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: var(--navy-mid);
+  }
+
+  .contact-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .phone-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 48px 0;
+  }
+
+  .phone-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 28px 36px;
+    min-width: 220px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .phone-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .phone-card .ph-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .phone-card .ph-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    direction: ltr;
+    display: block;
+  }
+
+  .wa-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+
+  .wa-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+  }
+
+  .wa-icon {
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060F1C;
+    padding: 40px 5%;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  footer p {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ===== FLOATING WA ===== */
+  .float-wa {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .float-wa a {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+    animation: pulse-wa 2.5s infinite;
+    transition: transform 0.2s;
+  }
+
+  .float-wa a:hover { transform: scale(1.12); }
+
+  .float-wa a svg { width: 30px; height: 30px; fill: #fff; }
+
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 6px 30px rgba(37,211,102,0.5), 0 0 0 12px rgba(37,211,102,0.1); }
+  }
+
+  .float-label {
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    display: none;
+  }
+
+  .float-wa:hover .float-label { display: block; }
+
+  /* ===== DIVIDER ===== */
+  .gold-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    h1 { font-size: 2rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .float-wa { bottom: 20px; left: 16px; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SYS<span>PRO</span></div>
+  <ul>
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#projects">الأعمال</a></li>
+    <li><a href="#features">خدماتي</a></li>
+    <li><a href="#contact">تواصل معي</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">مطور أنظمة متكاملة</div>
+    <h1>
+      حلول برمجية
+      <em>تناسب كل نشاط تجاري</em>
+    </h1>
+    <p class="hero-desc">
+      أصمم وأطوّر أنظمة إدارة متكاملة مخصصة لكل قطاع — من المستشفيات والعيادات إلى شركات الاستيراد والتصدير وتأجير السيارات والسياحة. كل مشروع أُنجزه يُبنى على الاحتياج الحقيقي للعميل.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">
+        <span>سابقة الأعمال</span>
+        <span>↓</span>
+      </a>
+      <a href="#contact" class="btn-outline">
+        <span>تواصل معي</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <span class="num">7+</span>
+    <span class="label">قطاعات مختلفة</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="num">100%</span>
+    <span class="label">رضا العملاء</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="num">متكاملة</span>
+    <span class="label">أنظمة شاملة</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="num">24/7</span>
+    <span class="label">دعم فني مستمر</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-tag">سابقة الأعمال</div>
+    <h2>مشاريع نفخر بإنجازها</h2>
+    <div class="gold-line"></div>
+    <p style="margin-top:18px">أنظمة مصممة بدقة لكل قطاع، تحل مشاكل حقيقية وتُحسّن الكفاءة التشغيلية بشكل ملموس.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-icon">🏭</div>
+      <h3>نظام إدارة شركة أجهزة كهربائية</h3>
+      <p>منظومة متكاملة لإدارة المخزون، المبيعات، المشتريات، والحسابات — مع تقارير لحظية وتتبع دقيق لحركة الأجهزة والضمانات.</p>
+      <div class="project-tags">
+        <span class="tag">مخزون</span>
+        <span class="tag">مبيعات</span>
+        <span class="tag">حسابات</span>
+        <span class="tag">تقارير</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🚢</div>
+      <h3>نظام شركة استيراد وتصدير</h3>
+      <p>إدارة الشحنات والموردين والعملاء والفواتير الجمركية، مع متابعة حالة البضاعة من ميناء الشحن حتى التسليم.</p>
+      <div class="project-tags">
+        <span class="tag">شحنات</span>
+        <span class="tag">جمارك</span>
+        <span class="tag">موردون</span>
+        <span class="tag">فواتير</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🚗</div>
+      <h3>نظام شركة تأجير سيارات</h3>
+      <p>حجز السيارات، إدارة العقود، متابعة الصيانة، تسوية الحوادث، وحسابات الإيرادات — كل شيء في مكان واحد.</p>
+      <div class="project-tags">
+        <span class="tag">حجوزات</span>
+        <span class="tag">عقود</span>
+        <span class="tag">صيانة</span>
+        <span class="tag">إيرادات</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">✈️</div>
+      <h3>نظام شركة سياحة</h3>
+      <p>إدارة برامج الرحلات، حجوزات الفنادق والطيران، ملفات العملاء، والعروض الترويجية بشكل احترافي وسهل.</p>
+      <div class="project-tags">
+        <span class="tag">رحلات</span>
+        <span class="tag">حجوزات</span>
+        <span class="tag">عملاء</span>
+        <span class="tag">عروض</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🚌</div>
+      <h3>نظام شركة أوتوبيسات</h3>
+      <p>جدولة الرحلات، إدارة السائقين والمركبات، حجز التذاكر، الصيانة الدورية، وتقارير المصروفات والإيرادات.</p>
+      <div class="project-tags">
+        <span class="tag">رحلات</span>
+        <span class="tag">سائقون</span>
+        <span class="tag">تذاكر</span>
+        <span class="tag">مركبات</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🏥</div>
+      <h3>نظام إدارة مستشفى</h3>
+      <p>السجلات الطبية للمرضى، إدارة الأقسام والأطباء، جدولة العمليات، الصيدلية، المخبر، والفوترة — تكامل كامل.</p>
+      <div class="project-tags">
+        <span class="tag">مرضى</span>
+        <span class="tag">أطباء</span>
+        <span class="tag">صيدلية</span>
+        <span class="tag">فوترة</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🩺</div>
+      <h3>نظام إدارة عيادة</h3>
+      <p>مواعيد المرضى، الملف الطبي، الوصفات، المدفوعات، والتنبيهات التلقائية — تجربة متكاملة للطبيب والمريض.</p>
+      <div class="project-tags">
+        <span class="tag">مواعيد</span>
+        <span class="tag">ملفات</span>
+        <span class="tag">وصفات</span>
+        <span class="tag">مدفوعات</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-header reveal">
+    <div class="section-tag">لماذا أنا؟</div>
+    <h2>ما يميز أعمالي</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="icon">🎯</span>
+      <h4>مخصص لنشاطك</h4>
+      <p>مش نظام جاهز — كل سيستم بيتبنى من الصفر على احتياجاتك بالظبط.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="icon">⚡</span>
+      <h4>أداء عالي وسرعة</h4>
+      <p>أنظمة مُحسَّنة للسرعة والاستجابة حتى مع آلاف السجلات.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="icon">📊</span>
+      <h4>تقارير وتحليلات</h4>
+      <p>لوحات تحكم ذكية وتقارير لحظية تساعدك في اتخاذ قرارات صح.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="icon">🔒</span>
+      <h4>أمان وصلاحيات</h4>
+      <p>نظام صلاحيات محكم — كل موظف يشوف بس اللي له علاقة بشغله.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="icon">🛠️</span>
+      <h4>دعم وصيانة</h4>
+      <p>مش هنسيبك بعد التسليم — دعم فني مستمر وتحديثات عند الحاجة.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="icon">📱</span>
+      <h4>يشتغل على موبايل</h4>
+      <p>واجهات متجاوبة تعمل بسهولة على التابلت والموبايل.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-header reveal">
+      <div class="section-tag">تواصل معي</div>
+      <h2>خليني أساعدك في مشروعك</h2>
+      <div class="gold-line"></div>
+      <p style="margin-top:18px">كلمني على واتساب أو اتصل بيا مباشرة وهنتكلم في تفاصيل سيستمك.</p>
+    </div>
+
+    <div class="phone-cards">
+      <div class="phone-card reveal">
+        <span class="ph-label">رقم التواصل الأول</span>
+        <span class="ph-num">01141154134</span>
+        <div class="wa-buttons" style="margin-top:16px">
+          <a href="https://wa.me/201141154134" target="_blank" class="wa-btn">
+            <svg class="wa-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
+            </svg>
+            واتساب
+          </a>
+        </div>
+      </div>
+
+      <div class="phone-card reveal">
+        <span class="ph-label">رقم التواصل الثاني</span>
+        <span class="ph-num">01223675020</span>
+        <div class="wa-buttons" style="margin-top:16px">
+          <a href="https://wa.me/201223675020" target="_blank" class="wa-btn">
+            <svg class="wa-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
+            </svg>
+            واتساب
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px; padding:24px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.2); border-radius:12px;" class="reveal">
+      <p style="color:var(--text-dim); font-size:0.92rem; line-height:1.8;">
+        ⏱️ بردّ في أقل من ساعة في أوقات العمل &nbsp;|&nbsp; 📋 استشارة أولية مجانية &nbsp;|&nbsp; 🤝 عرض سعر بدون التزام
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 جميع الحقوق محفوظة &nbsp;|&nbsp; <span>مطور أنظمة احترافية</span></p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="float-wa">
+  <span class="float-label">تواصل عبر واتساب</span>
+  <a href="https://wa.me/201141154134" target="_blank" title="واتساب">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(entry.target.parentElement?.children || []).indexOf(entry.target)));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav active highlight on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    document.querySelectorAll('nav ul a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
