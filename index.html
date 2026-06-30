@@ -18,6 +18,8 @@
     --white: #FFFFFF;
     --off-white: #F0EDE8;
     --text-dim: #8FA3C4;
+    --linkedin: #0A66C2;
+    --wa: #25D366;
   }
 
   html { scroll-behavior: smooth; }
@@ -409,7 +411,7 @@
     gap: 20px;
     justify-content: center;
     flex-wrap: wrap;
-    margin: 48px 0;
+    margin: 48px 0 32px;
   }
 
   .phone-card {
@@ -457,7 +459,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: #25D366;
+    background: var(--wa);
     color: #fff;
     font-family: 'Cairo', sans-serif;
     font-weight: 800;
@@ -480,6 +482,52 @@
     fill: #fff;
   }
 
+  /* ===== SOCIAL LINKS ===== */
+  .social-links {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .social-btn:hover { transform: translateY(-3px); }
+
+  .social-btn.wa {
+    background: var(--wa);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+  .social-btn.wa:hover { box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+
+  .social-btn.li {
+    background: var(--linkedin);
+    box-shadow: 0 4px 20px rgba(10,102,194,0.35);
+  }
+  .social-btn.li:hover { box-shadow: 0 8px 30px rgba(10,102,194,0.5); }
+
+  .social-btn.mail {
+    background: var(--gold);
+    color: var(--navy);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+  }
+  .social-btn.mail:hover { box-shadow: 0 8px 30px rgba(201,168,76,0.5); }
+
+  .social-icon { width: 20px; height: 20px; fill: currentColor; }
+
   /* ===== FOOTER ===== */
   footer {
     background: #060F1C;
@@ -491,38 +539,77 @@
   footer p {
     color: var(--text-dim);
     font-size: 0.88rem;
+    margin-bottom: 18px;
   }
 
   footer span { color: var(--gold); }
 
-  /* ===== FLOATING WA ===== */
-  .float-wa {
+  .footer-social {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .footer-social a {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .footer-social a:hover { transform: translateY(-3px); }
+  .footer-social a.wa:hover { background: var(--wa); }
+  .footer-social a.li:hover { background: var(--linkedin); }
+  .footer-social a.mail:hover { background: var(--gold); }
+
+  .footer-social svg { width: 18px; height: 18px; fill: var(--gold); }
+  .footer-social a:hover svg { fill: #fff; }
+  .footer-social a.mail:hover svg { fill: var(--navy); }
+
+  /* ===== FLOATING SOCIAL ===== */
+  .float-social {
     position: fixed;
     bottom: 28px;
     left: 28px;
     z-index: 999;
     display: flex;
     flex-direction: column;
+    gap: 14px;
+  }
+
+  .float-social .float-item {
+    display: flex;
     align-items: center;
     gap: 8px;
   }
 
-  .float-wa a {
-    width: 58px; height: 58px;
+  .float-social a.float-btn {
+    width: 54px; height: 54px;
     border-radius: 50%;
-    background: #25D366;
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    box-shadow: 0 6px 30px rgba(37,211,102,0.5);
-    animation: pulse-wa 2.5s infinite;
     transition: transform 0.2s;
   }
 
-  .float-wa a:hover { transform: scale(1.12); }
+  .float-social a.float-btn:hover { transform: scale(1.12); }
+  .float-social a.float-btn svg { width: 28px; height: 28px; fill: #fff; }
 
-  .float-wa a svg { width: 30px; height: 30px; fill: #fff; }
+  .float-btn.wa {
+    background: var(--wa);
+    box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+    animation: pulse-wa 2.5s infinite;
+  }
+
+  .float-btn.li {
+    background: var(--linkedin);
+    box-shadow: 0 6px 30px rgba(10,102,194,0.45);
+  }
 
   @keyframes pulse-wa {
     0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
@@ -539,7 +626,7 @@
     display: none;
   }
 
-  .float-wa:hover .float-label { display: block; }
+  .float-item:hover .float-label { display: block; }
 
   /* ===== DIVIDER ===== */
   .gold-line {
@@ -555,7 +642,7 @@
     h1 { font-size: 2rem; }
     .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .projects-grid { grid-template-columns: 1fr; }
-    .float-wa { bottom: 20px; left: 16px; }
+    .float-social { bottom: 20px; left: 16px; }
   }
 
   /* Scroll reveal */
@@ -747,8 +834,8 @@
     </div>
     <div class="feature-card reveal">
       <span class="icon">📊</span>
-      <h4>تقارير وتحليلات</h4>
-      <p>لوحات تحكم ذكية وتقارير لحظية تساعدك في اتخاذ قرارات صح.</p>
+	<h4>Dashboards ذكية</h4>
+	<p>لوحات تحكم تفاعلية تعرض جميع مؤشرات العمل والتقارير لحظيًا.</p>
     </div>
     <div class="feature-card reveal">
       <span class="icon">🔒</span>
@@ -775,38 +862,46 @@
       <div class="section-tag">تواصل معي</div>
       <h2>خليني أساعدك في مشروعك</h2>
       <div class="gold-line"></div>
-      <p style="margin-top:18px">كلمني على واتساب أو اتصل بيا مباشرة وهنتكلم في تفاصيل سيستمك.</p>
+      <p style="margin-top:18px">كلمني على واتساب، تواصل معايا على لينكدإن، أو ابعت إيميل وهنتكلم في تفاصيل سيستمك.</p>
     </div>
 
     <div class="phone-cards">
       <div class="phone-card reveal">
         <span class="ph-label">رقم التواصل الأول</span>
         <span class="ph-num">01141154134</span>
-        <div class="wa-buttons" style="margin-top:16px">
-          <a href="https://wa.me/201141154134" target="_blank" class="wa-btn">
-            <svg class="wa-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-              <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
-            </svg>
-            واتساب
-          </a>
-        </div>
       </div>
 
       <div class="phone-card reveal">
         <span class="ph-label">رقم التواصل الثاني</span>
         <span class="ph-num">01223675020</span>
-        <div class="wa-buttons" style="margin-top:16px">
-          <a href="https://wa.me/201223675020" target="_blank" class="wa-btn">
-            <svg class="wa-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-              <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
-            </svg>
-            واتساب
-          </a>
-        </div>
       </div>
     </div>
 
-    <div style="margin-top:16px; padding:24px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.2); border-radius:12px;" class="reveal">
+    <!-- SOCIAL LINKS -->
+    <div class="social-links reveal">
+      <a href="https://wa.me/201141154134" target="_blank" class="social-btn wa">
+        <svg class="social-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
+        </svg>
+        واتساب
+      </a>
+
+      <a href="https://www.linkedin.com/company/power-solution-technology/" target="_blank" class="social-btn li">
+        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/>
+        </svg>
+        لينكدإن
+      </a>
+
+      <a href="mailto:ezz988033@gmail.com" class="social-btn mail">
+        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 5.5C2 4.67 2.67 4 3.5 4h17c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5h-17c-.83 0-1.5-.67-1.5-1.5v-13zm2.1.6L12 11.6l7.9-5.5H4.1zM20.5 7.9l-8 5.6a.9.9 0 0 1-1 0l-8-5.6V18.5h17V7.9z"/>
+        </svg>
+        إيميل
+      </a>
+    </div>
+
+    <div style="margin-top:32px; padding:24px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.2); border-radius:12px;" class="reveal">
       <p style="color:var(--text-dim); font-size:0.92rem; line-height:1.8;">
         ⏱️ بردّ في أقل من ساعة في أوقات العمل &nbsp;|&nbsp; 📋 استشارة أولية مجانية &nbsp;|&nbsp; 🤝 عرض سعر بدون التزام
       </p>
@@ -817,16 +912,43 @@
 <!-- FOOTER -->
 <footer>
   <p>© 2025 جميع الحقوق محفوظة &nbsp;|&nbsp; <span>مطور أنظمة احترافية</span></p>
+  <div class="footer-social">
+    <a href="https://wa.me/201141154134" target="_blank" class="wa" title="واتساب">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
+      </svg>
+    </a>
+    <a href="https://www.linkedin.com/company/power-solution-technology/" target="_blank" class="li" title="لينكدإن">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/>
+      </svg>
+    </a>
+    <a href="mailto:ezz988033@gmail.com" class="mail" title="إيميل">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 5.5C2 4.67 2.67 4 3.5 4h17c.83 0 1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5h-17c-.83 0-1.5-.67-1.5-1.5v-13zm2.1.6L12 11.6l7.9-5.5H4.1zM20.5 7.9l-8 5.6a.9.9 0 0 1-1 0l-8-5.6V18.5h17V7.9z"/>
+      </svg>
+    </a>
+  </div>
 </footer>
 
-<!-- FLOATING WHATSAPP -->
-<div class="float-wa">
-  <span class="float-label">تواصل عبر واتساب</span>
-  <a href="https://wa.me/201141154134" target="_blank" title="واتساب">
-    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
-    </svg>
-  </a>
+<!-- FLOATING SOCIAL BUTTONS -->
+<div class="float-social">
+  <div class="float-item">
+    <span class="float-label">واتساب</span>
+    <a href="https://wa.me/201141154134" target="_blank" title="واتساب" class="float-btn wa">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 0C7.163 0 0 7.163 0 16c0 2.836.745 5.493 2.047 7.8L0 32l8.435-2.012A15.94 15.94 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.268a13.24 13.24 0 0 1-6.717-1.826l-.483-.285-4.99 1.19 1.238-4.863-.32-.5A13.225 13.225 0 0 1 2.731 16C2.731 9.14 8.14 3.731 16 3.731S29.269 9.14 29.269 16 23.86 29.268 16 29.268zm7.23-9.81c-.397-.198-2.348-1.157-2.712-1.29-.364-.132-.63-.198-.895.2-.264.396-1.027 1.29-1.258 1.555-.231.264-.462.297-.858.1-.397-.198-1.676-.618-3.19-1.97-1.179-1.05-1.976-2.346-2.207-2.743-.231-.396-.025-.61.173-.807.178-.177.397-.462.595-.693.199-.231.265-.397.397-.661.133-.265.067-.496-.033-.694-.1-.198-.895-2.16-1.226-2.957-.323-.776-.651-.67-.895-.683-.23-.012-.496-.015-.761-.015s-.694.099-.1058.496c-.364.396-1.39 1.357-1.39 3.31 0 1.952 1.423 3.838 1.621 4.102.198.264 2.8 4.272 6.784 5.991.948.41 1.688.655 2.265.839.952.303 1.818.26 2.502.158.763-.113 2.348-.96 2.679-1.887.33-.926.33-1.72.231-1.887-.099-.165-.364-.264-.761-.462z"/>
+      </svg>
+    </a>
+  </div>
+  <div class="float-item">
+    <span class="float-label">لينكدإن</span>
+    <a href="https://www.linkedin.com/company/power-solution-technology/" target="_blank" title="لينكدإن" class="float-btn li">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/>
+      </svg>
+    </a>
+  </div>
 </div>
 
 <script>
